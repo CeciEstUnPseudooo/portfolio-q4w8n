@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone à voilure fixe avec train d'atterrissage – Nathan Piedrafita</title>
+<meta name="description" content="Conception d'un drone de 1,5 kg : simulation CFD de l'aile, CAO sous CATIA, usinage du fuselage et essais.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="index.html">Nathan Piedrafita</a>
+  <span><a href="index.html#projets">Projets</a><a href="index.html#contact">Contact</a></span>
+</nav>
+
+<main>
+<section>
+  <p class="kicker">Modules FLUCO et OVNI · École des Ponts · février 2026</p>
+  <h1>Concevoir et fabriquer un drone, de la simulation à l'essai</h1>
+  <p class="lead">Cahier des charges imposé : un drone à voilure fixe de 1,5 kg maximum, qui croise à 12 m/s, avec empennage et train d'atterrissage. Nous l'avons simulé, dessiné, usiné, assemblé et testé.</p>
+  <figure class="photo"><a href="assets/avion_carte.jpg"><img src="assets/avion_carte.jpg" alt="Le drone assemblé, détouré"></a><figcaption>Le prototype final : aile en balsa et PLA entoilée, fuselage usiné dans du polystyrène, empennage en T.</figcaption></figure>
+  <div class="gmr"><div><b>Objectif</b><p>Concevoir un drone à voilure fixe de 1,5 kg maximum qui croise à 12 m/s, avec empennage et train d'atterrissage.</p></div><div><b>Moyens</b><p>Simulation CFD sous STAR-CCM+. CAO sous CATIA. Usinage du fuselage en polystyrène et impression 3D.</p></div><div><b>Résultats</b><p>Portance simulée de 14,9 N pour un poids de 14,7 N. Prototype fabriqué : début de décollage, puis rupture sur un fossé. Pas de vol établi.</p></div></div>
+  <ul class="stats"><li><b>1,5 kg</b><span>masse maximale</span></li><li><b>12 m/s</b><span>vitesse de croisière (Re ≈ 10<sup>5</sup>)</span></li><li><b>14,9 N</b><span>portance simulée, pour un poids de 14,7 N</span></li><li><b>33,5 mm</b><span>flèche calculée du longeron (limite : 60 mm)</span></li></ul>
+  <p>J'ai participé à toutes les étapes du projet, de la simulation aérodynamique à l'essai sur le terrain.</p>
+
+  <h2>Le défi : voler lentement avec peu de traînée</h2>
+  <p>À 12 m/s et pour une aile de cette taille, l'écoulement est dans une zone délicate : la transition laminaire-turbulent change beaucoup la traînée. Il faut assez de portance pour 1,5 kg, sans perdre en finesse. Nous nous sommes inspirés des avions de transport à aile haute, comme l'A400M et le C-17, pour la stabilité et le dégagement du train.</p>
+
+  <h2>Aérodynamique : du profil à l'aile</h2>
+  <p>Nous avons comparé trois profils adaptés aux faibles nombres de Reynolds (E216, E210 et GOE 535), en regardant surtout l'écart entre l'incidence de finesse maximale (2° à 4°, finesse proche de 16) et celle du décrochage (environ 16°), pour garder une marge en croisière.</p>
+  <figure class="wide"><a href="assets/avion_profil_e216.png"><img src="assets/avion_profil_e216.png" alt="Profil d'aile Eppler 216"></a><figcaption>Le profil retenu : Eppler 216, épaisseur relative d'environ 10 %.</figcaption></figure>
+  <p>Une campagne de simulations 3D sous STAR-CCM+ (maillage polyédrique, modèle de turbulence Spalart-Allmaras) a ensuite fait varier la corde, l'envergure et le vrillage. La configuration retenue, avec une corde de 200 mm à l'emplanture, 150 mm en bout d'aile et un vrillage de −1°, donne environ 14,9 N de portance pour 1,2 N de traînée. C'est suffisant pour le poids de 14,7 N, mais avec une marge faible : nous avons sacrifié un peu de finesse (12,4) par rapport à d'autres variantes pour être sûrs de porter la masse.</p>
+
+  <h2>Conception sous CATIA</h2>
+  <ul>
+    <li><strong>Aile :</strong> nervures en balsa de 2 mm autour d'un longeron en tube de carbone (Ø 8 mm extérieur, 6 mm intérieur), bords d'attaque et de fuite imprimés en PLA, film thermorétractable pour la surface. Le longeron a été dimensionné pour un facteur de charge de 3 : flèche de 33,5 mm calculée pour 60 mm admis.</li>
+    <li><strong>Commandes :</strong> servomoteurs logés dans l'épaisseur de l'aile et ailerons imprimés, sur la moitié de la demi-envergure.</li>
+    <li><strong>Fuselage :</strong> nez de forme Haack pour limiter la traînée, corps cylindrique, et une queue élargie inspirée du C-17 pour porter l'empennage. Les perçages, rainures et logements sont dessinés directement dans la CAO pour que la pièce sorte de la fraiseuse sans reprise.</li>
+    <li><strong>Empennage en T :</strong> profils NACA symétriques, imprimé en HyperPLA. La dérive est liée à la roue arrière : elles tournent autour du même axe, ce qui simplifie la structure.</li>
+  </ul>
+  <figure class="wide"><a href="assets/avion_cao.jpg"><img src="assets/avion_cao.jpg" alt="CAO du fuselage"></a><figcaption>CAO du fuselage, avec les logements des composants et les rainures du train.</figcaption></figure>
+
+  <h2>Un choix technique : un train qui absorbe les chocs sans les ajouter à la masse</h2>
+  <p>Les amortisseurs et les ressorts ajoutent de la masse, et à l'arrière chaque gramme déplace le centre de gravité. Nous avons choisi une fourche en U imprimée en PLA qui plie pour absorber l'atterrissage. Les fibres sont orientées dans la longueur pour qu'elle se déforme sans casser. Plusieurs remplissages ont été testés à la rupture pour un poids égal à 4 fois celui de l'avion, et nous avons gardé 20 %. Les hauteurs des deux trains donnent une assiette de 8° au sol, pour atteindre la portance maximale au décollage.</p>
+  <div class="duo">
+    <figure class="wide"><a href="assets/avion_fourche.jpg"><img src="assets/avion_fourche.jpg" alt="CAO de la fourche avant en U"></a><figcaption>Fourche avant en U.</figcaption></figure>
+    <figure class="wide"><a href="assets/avion_trains.jpg"><img src="assets/avion_trains.jpg" alt="Les trains d'atterrissage assemblés"></a><figcaption>Les trains assemblés.</figcaption></figure>
+  </div>
+
+  <h2>Fabrication</h2>
+  <p>Le fuselage a été usiné dans un bloc de polystyrène de 1250 × 360 × 80 mm, sur une fraiseuse 3 axes Charlyrobot avec une fraise de 10 mm, en deux phases : l'intérieur (poches pour les câbles et l'électronique), puis l'extérieur. Le parcours d'outil a été programmé sous CATIA avec des déplacements d'approche pour ne pas entailler la pièce malgré la taille de la fraise. L'assemblage final est collé à l'époxy.</p>
+  <figure class="wide"><a href="assets/avion_usinage.jpg"><img src="assets/avion_usinage.jpg" alt="Usinage de l'intérieur du fuselage en polystyrène"></a><figcaption>Usinage de l'intérieur du fuselage.</figcaption></figure>
+
+</section>
+<p class="pager"><a class="btn" href="index.html#projets">← Tous les projets</a><a class="btn" href="nemo.html">NEMO : essaim de robots flottants →</a></p>
+</main>
+</body>
+</html>

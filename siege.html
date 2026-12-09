@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repose-jambes de siège d'avion – Nathan Piedrafita</title>
+<meta name="description" content="Conception, calcul et prototype d'un repose-jambes allégé avec Expliseat.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="index.html">Nathan Piedrafita</a>
+  <span><a href="index.html#projets">Projets</a><a href="index.html#contact">Contact</a></span>
+</nav>
+
+<main>
+<section>
+  <p class="kicker">Projet de conception avec Expliseat · École des Ponts · équipe de 3</p>
+  <h1>Un repose-jambes allégé pour siège d'avion</h1>
+  <p class="lead">Expliseat fabrique des sièges d'avion très légers. Notre mission : concevoir un repose-jambes pour la classe affaire qui respecte les contraintes aéro, en minimisant la masse</p>
+  <figure class="photo"><a href="assets/siege_carte.jpg"><img src="assets/siege_carte.jpg" alt="Prototype du repose-jambes en vue isométrique et CAO du mécanisme déployé"></a><figcaption>Le prototype final et la CAO du repose-jambes déployé.</figcaption></figure>
+  <div class="gmr"><div><b>Objectif</b><p>Concevoir un repose-jambes léger pour la classe affaire, qui respecte les contraintes aéro (encombrement, tenue sous charge, housse sans plis).</p></div><div><b>Moyens</b><p>Mécanisme à 4 bielles pour obtenir la cinématique. CAO, modélisation sous Abaqus. Prototype PLA puis aluminium.</p></div><div><b>Résultats</b><p>Course de 35° pour moins de 65 mm sous le siège. Affaissement calculé de 1,47° sous 20 kg (limite : 5°). Prototype final fonctionnel, avec du jeu dans les liaisons.</p></div></div>
+
+  <h2>La difficulté : garder la housse tendue</h2>
+  <p>La même housse couvre l'assise et le repose-jambes. Avec une simple rotation, elle plisse. Le repose-jambes doit suivre une trajectoire elliptique, actionnée par un seul vérin.</p>
+  <figure class="wide"><a href="assets/siege_houssage.jpg"><img src="assets/siege_houssage.jpg" alt="Comparaison de la housse en position fermée et déployée"></a><figcaption>Le problème de houssage.</figcaption></figure>
+
+  <h2>La solution : un mécanisme à bielles</h2>
+  <p>Nous avons comparé deux solutions : des galets dans des rainures, et un mécanisme à quatre barres avec excentrique. Le second a été retenu avec l'entreprise, car il présentait moins de risques de frottement et d'arc-boutement.</p>
+  <figure class="wide"><a href="assets/siege_schema.jpg"><img src="assets/siege_schema.jpg" alt="Schéma cinématique avec l'excentrique et les bielles"></a><figcaption>Cinématique retenue.</figcaption></figure>
+  <p>En cours de projet, la course est passée de 70° à 35° et la place sous le siège a été limitée. Nous avons redessiné la bielle coudée pour que rien ne dépasse vers le bas.</p>
+  <div class="duo">
+    <figure class="wide"><a href="assets/siege_ferme.jpg"><img src="assets/siege_ferme.jpg" alt="CAO du mécanisme fermé"></a><figcaption>Position fermée.</figcaption></figure>
+    <figure class="wide"><a href="assets/siege_ouvert.jpg"><img src="assets/siege_ouvert.jpg" alt="CAO du mécanisme déployé"></a><figcaption>Position déployée à 35°.</figcaption></figure>
+  </div>
+
+  <h2>Dimensionnement</h2>
+  <ul class="results">
+    <li>Efforts calculés à la main et sous Abaqus, avec trois cas de charge abusive : 900 N vers le bas, 700 N vers l'arrière et 600 N sur le côté. Le cas vers l'arrière est dimensionnant.</li>
+    <li>Un second bras de bielles ajouté de l'autre côté : l'effort du vérin passe d'environ 620 N à <b>274 N</b>.</li>
+    <li><b>Aluminium 6082-T6</b> retenu face à deux aciers : il permet de minimiser la masse embarquée tout en respectant les critères de charge.</li>
+  </ul>
+  <figure class="wide"><a href="assets/siege_abaqus.jpg"><img src="assets/siege_abaqus.jpg" alt="Contraintes de Von Mises sous Abaqus"></a><figcaption>Cas de charge vers l'arrière, section d'étude initiale.</figcaption></figure>
+
+  <h2>Fabrication</h2>
+  <p>Un premier prototype imprimé en PLA a validé le mouvement. Pour le second, les bielles et le cadre ont été fraisés en aluminium à l'école, et les pièces de liaison complexes imprimées en 3D. Le vérin prévu avait 4 à 6 mois de délai : nous l'avons remplacé par un modèle en stock.</p>
+  <div class="duo">
+    <figure class="wide"><a href="assets/siege_proto.jpg"><img src="assets/siege_proto.jpg" alt="Premier prototype imprimé en 3D"></a><figcaption>Premier prototype.</figcaption></figure>
+    <figure class="wide"><a href="assets/siege_verin.jpg"><img src="assets/siege_verin.jpg" alt="Détail du vérin à gaz sur le prototype"></a><figcaption>Intégration du vérin.</figcaption></figure>
+  </div>
+
+</section>
+<p class="pager"><a class="btn" href="index.html#projets">← Tous les projets</a><a class="btn" href="microgrid.html">Microgrid résidentiel →</a></p>
+</main>
+</body>
+</html>

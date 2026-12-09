@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEMO – Nathan Piedrafita</title>
+<meta name="description" content="Cinq robots conçus et programmés pour se coordonner sur l'eau.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="index.html">Nathan Piedrafita</a>
+  <span><a href="index.html#projets">Projets</a><a href="index.html#contact">Contact</a></span>
+</nav>
+
+<main>
+<section>
+  <p class="kicker">Stage · Universidad Politécnica de Madrid · septembre 2026 à février 2027</p>
+  <h1>NEMO : un essaim de 5 robots flottants</h1>
+  <p class="lead">Nemo est un essaim de robots flottants capable de se déplacer en formation et surveiller/explorer des environnements marins.</p>
+  <figure class="live">
+    <video autoplay muted loop playsinline preload="auto" poster="assets/nemo_essai_poster.jpg"><source src="assets/nemo_essai_flock.mp4" type="video/mp4"></video>
+    <figcaption><b>Essai en bassin, 23/11/2026.</b> Franchissement d'un obstacle en mode Flock. Chaque robot détecte ses voisins et les parois avec un lidar (simulé à partir de la caméra) et se dirige en groupe vers l'autre côté du bassin. À gauche, la caméra ; à droite, ce que voient les robots. Vitesse ×2.</figcaption>
+  </figure>
+
+  <div class="gmr"><div><b>Objectif</b><p>Concevoir un essaim de robots flottants pour tenir une formation, couvrir des zones et explorer. Faire un robot facilement reproductible et orchestrable comme un groupe.</p></div><div><b>Moyens</b><p>Conception mécanique des robots. Asservissement par PID. Télémétrie à 100 Hz. Vision par IA (machine learning, YOLO). Création d'un simulateur.</p></div><div><b>Résultats</b><p>5 robots omnidirectionnels. Détecteur visuel avec localisation des robots. Réalisation de formes et exploration avec un algorithme de boids.</p></div></div>
+
+
+  <h2>La vision : détecter et suivre les robots</h2>
+  <p>Un détecteur YOLO11, suivi par ByteTrack, repère chaque robot dans l'image de la caméra. Il a été entraîné sur des images du bassin prises avec le système, et reconnaît chaque robot à sa couleur.</p>
+  <figure class="live">
+    <video autoplay muted loop playsinline preload="auto" poster="assets/nemo_tracking_poster.jpg"><source src="assets/nemo_tracking.mp4" type="video/mp4"></video>
+    <figcaption><b>Suivi des robots (vitesse x2).</b> Le détecteur place une boîte autour de chaque robot, avec sa couleur, sa confiance et un numéro de suivi qui reste le même d'une image à l'autre. Essai du 23 novembre 2026, trois robots.</figcaption>
+  </figure>
+
+
+  <h2>Le robot : trois propulseurs, des forces à répartir</h2>
+  <p>Chaque robot a trois propulseurs à 120°. En dosant la poussée de chacun, il avance dans la direction voulue sans tourner, ou pivote sur place. Le firmware calcule cette répartition à 100 Hz.</p>
+  <figure class="wide">
+    <img src="assets/nemo_cao_robot.png" alt="Modèle CAO d'un robot NEMO et forces des trois propulseurs sur la vue de dessus\">
+    <figcaption>Un robot NEMO en CAO. À droite, vue de dessus : pour avancer vers la droite, chacun des trois propulseurs pousse (flèches orange) et leur somme donne la poussée totale (flèche bleue). Pour pivoter, les trois poussent de la même façon. Rendu tiré d'une version du modèle SolidWorks, sans l'électronique.</figcaption>
+  </figure>
+
+
+  <h2>L'architecture mise en place</h2>
+  <p>Une caméra au-dessus du bassin donne la position des robots. Un tableau de bord sur ordinateur les pilote par Wi-Fi via un serveur MQTT, et chaque robot exécute sa propre boucle de commande sur un ESP32. Le simulateur parle le même protocole que les robots, ce qui permet de tout tester sans bassin. Une interface ROS 2 relie le système à d'autres outils.</p>
+  <figure class="wide"><a href="assets/nemo_sys_architecture.png"><img src="assets/nemo_sys_architecture.png" alt="Architecture du système : caméra, ordinateur, serveur MQTT, simulateur, noeud d'essaim, lidar virtuel, adaptateurs ROS 2 et cinq robots"></a><figcaption>L'ordinateur du bassin (tableau de bord, serveur MQTT, simulateur, logique d'essaim, lidar virtuel, adaptateurs ROS 2) et les cinq robots reliés en Wi-Fi.</figcaption></figure>
+  <figure class="wide"><a href="assets/nemo_asservissement.png"><img src="assets/nemo_asservissement.png" alt="Schéma de l'asservissement : boucle de direction avec PID, boucle d'orientation avec PID, moteurs et caméra"></a><figcaption>Asservissement d'un robot : une boucle sur la direction de déplacement (mesurée par la caméra) et une boucle sur l'orientation (mesurée par la boussole), dont les commandes s'additionnent avant les moteurs. Schéma de Ryad, coéquipier du projet.</figcaption></figure>
+
+  <h2>L'essaim : mode Flock</h2>
+  <p>En mode Flock, chaque robot n'utilise que les distances à ses voisins et aux parois, et son cap, jamais sa position absolue. Il additionne des forces (ressorts vers les voisins, répulsion des obstacles, direction du groupe) et en déduit sa direction et sa poussée.</p>
+  <figure class="wide"><a href="assets/nemo_swarm_force_sum.png"><img src="assets/nemo_swarm_force_sum.png" alt="Forces appliquées à un robot en mode Flock et leur somme"></a><figcaption>(a) Forces sur un robot : ressorts vers les voisins A et B, répulsion de la paroi, direction du groupe. (b) Leur somme donne la direction et la poussée envoyées au robot.</figcaption></figure>
+  <figure class="wide">
+    <a href="assets/nemo_trajectoires.png"><img src="assets/nemo_trajectoires.png" alt="Trajectoires des trois robots pendant l'essai et distances entre robots au cours du temps"></a>
+    <figcaption>Mesures de l'essai du 23 novembre 2026, trois robots en mode Flock (positions données par la caméra). Les trois robots traversent la porte et se regroupent de l'autre côté. Pendant la traversée ils s'écartent jusqu'à environ 290 px, bien au-delà des 65 px demandés, puis reviennent à 60–75 px à l'arrivée : en mode Flock, la forme n'est pas tenue pendant le passage.</figcaption>
+  </figure>
+
+
+
+
+  <div class="split" style="grid-template-columns:1fr">
+    <div>
+      <h2>Ce que j'ai fait</h2>
+      <ul class="role">
+        <li><b>Mécanique et électronique :</b> CAO sous SolidWorks, fabrication, assemblage, ESP32, boussole, 3 variateurs bidirectionnels.</li>
+        <li><b>Commande embarquée :</b> PID en cascade (cap, direction, vitesse) avec sécurités.</li>
+        <li><b>Vision :</b> détecteur YOLO11 et suivi ByteTrack des 5 robots.</li>
+        <li><b>Essaim :</b> coordination par lidar 2D et formations mobiles.</li>
+        <li><b>ROS 2 :</b> interface entre les robots, le simulateur et le système de pilotage.</li>
+        <li><b>Outils :</b> interface de pilotage, simulateur physique, tests et documentation.</li>
+      </ul>
+      <p class="tags"><span>Python</span><span>C++</span><span>ESP32</span><span>ROS 2</span><span>MQTT</span><span>OpenCV</span><span>YOLO</span></p>
+    </div>
+  </div>
+</section>
+<p class="pager"><a class="btn" href="index.html#projets">← Tous les projets</a><a class="btn" href="siege.html">Repose-jambes de siège d'avion →</a></p>
+</main>
+</body>
+</html>

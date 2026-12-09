@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microgrid résidentiel – Nathan Piedrafita</title>
+<meta name="description" content="Optimisation linéaire et prévision pour un microgrid solaire avec batterie.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="index.html">Nathan Piedrafita</a>
+  <span><a href="index.html#projets">Projets</a><a href="index.html#contact">Contact</a></span>
+</nav>
+
+<main>
+<section>
+  <p class="kicker">Projet de 1re année · École des Ponts · équipe de 7 · janvier à juin</p>
+  <h1>Piloter l'énergie d'un microgrid résidentiel</h1>
+  <p class="lead">Un quartier est constitué de maisons avec des panneaux solaires et des batteries reliées au réseau. La production d'énergie est intermittente, la consommation prédictible et le stockage a un coût. À chaque instant : faut-il vendre/acheter ou conserver la batterie ?</p>
+  <figure class="wide" style="max-width:400px;margin-left:auto;margin-right:auto"><a href="assets/mg_schema.png"><img src="assets/mg_schema.png" alt="Schéma de principe : la maison échange de l'énergie avec les panneaux, la batterie, le réseau et la consommation"></a><figcaption>Schéma de principe : à chaque instant, la maison achète (a), vend (v), produit (p), consomme (d) et stocke (s) de l'énergie.</figcaption></figure>
+  <div class="gmr"><div><b>Objectif</b><p>Minimiser le coût d'électricité d'une maison avec panneaux solaires et batterie, reliée au réseau.</p></div><div><b>Moyens</b><p>Optimisation linéaire (PuLP). Données énergétiques de 20 logements irlandais. Prédiction avec machine learning (XGBoost).</p></div><div><b>Résultats</b><p>Coût moindre qu'avec une approche gloutonne sur le test set. Prévision validée sur le test set (93 % de précision sur une journée).</p></div></div>
+
+  <h2>La démarche</h2>
+  <ul class="results">
+    <li><b>Collecter :</b> relevé et nettoyage des données énergétiques de 20 logements irlandais.</li>
+    <li><b>Prédire :</b> à un instant donné, un modèle anticipe la suite de la journée (consommation et production) à partir de la consommation déjà observée, de l'heure et du moment de l'année.</li>
+    <li><b>Décider :</b> un programme linéaire détermine, sur la journée prédite, quand acheter, vendre ou stocker pour payer le moins possible.</li>
+  </ul>
+
+  <h2>La fonction objectif</h2>
+  <figure class="wide"><a href="assets/mg_flux.jpg"><img src="assets/mg_flux.jpg" alt="Achat, stockage, consommation et production au fil du temps"></a><figcaption>Résultat de l'optimisation sur des données réelles d'un logement en Irlande.</figcaption></figure>
+  <p class="formule"><b>Objectif</b> : minimiser le coût total (<i>c<sub>i</sub></i> prix d'achat, <i>C<sub>i</sub></i> prix de vente, <i>C<sub>stock</sub></i> coût de stockage) &nbsp; <i>Σ<sub>i=1…d</sub></i> ( <i>c<sub>i</sub> a<sub>i</sub></i> + <i>C<sub>stock</sub> s<sub>i</sub></i> − <i>C<sub>i</sub> v<sub>i</sub></i> )</p>
+
+  <h2>Un choix technique : XGBoost pour la prédiction</h2>
+  <p>Pour la prédiction, nous avons comparé Prophet et XGBoost, et choisi XGBoost, dont les prévisions étaient cohérentes sur nos données.</p>
+  <figure class="wide"><a href="assets/mg_xgboost.jpg"><img src="assets/mg_xgboost.jpg" alt="Prévision XGBoost"></a><figcaption>XGBoost : données réelles en noir, prévision en orange.</figcaption></figure>
+
+</section>
+<p class="pager"><a class="btn" href="index.html#projets">← Tous les projets</a><a class="btn" href="avion.html">Drone à voilure fixe →</a></p>
+</main>
+</body>
+</html>
