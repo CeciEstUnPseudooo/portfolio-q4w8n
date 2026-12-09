@@ -105,3 +105,15 @@ mark { background:#ffe9b3; color:#7a5200; padding:0 4px; font-size:14px; }
 @media (max-width:760px) { .hero .deco { width:70vw; right:-6%; top:22%; height:66%; opacity:.3; } }
 
 .hero .top .dept { display:block; font-size:clamp(26px,4.2vw,44px); line-height:1; letter-spacing:-.03em; margin-bottom:12px; }
+
+/* Bas de l'accueil : liens et recherche de stage */
+.hero .bottom { align-items:flex-end; flex-wrap:wrap; }
+.hero .bottom .cta { margin:0; }
+.hero .bottom .cta .btn { border-color:var(--ink); color:var(--ink); background:rgba(247,247,247,.85); }
+.hero .bottom .cta .btn:hover { background:var(--ink); color:#fff; }
+.hero .bottom .cta .btn.primary { background:var(--ink); color:#fff; }
+.hero .bottom .cta .btn.primary:hover { background:#fff; color:var(--ink); }
+.hero .stage { background:var(--ink); color:#fff; padding:14px 20px; text-align:right; display:flex; flex-direction:column; gap:4px; }
+.hero .stage b { font-size:clamp(15px,1.7vw,22px); letter-spacing:.06em; line-height:1.2; }
+.hero .stage span { font-size:12px; letter-spacing:.12em; font-weight:700; opacity:.85; }
+@media (max-width:760px) { .hero .bottom { align-items:stretch; } .hero .stage { text-align:left; } }
