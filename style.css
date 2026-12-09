@@ -103,3 +103,5 @@ mark { background:#ffe9b3; color:#7a5200; padding:0 4px; font-size:14px; }
 .hero .deco .d2 { left:0; top:40%; width:56%; }
 .hero .deco .d3 { right:0; bottom:16%; width:74%; }
 @media (max-width:760px) { .hero .deco { width:70vw; right:-6%; top:22%; height:66%; opacity:.3; } }
+
+.hero .top .dept { display:block; font-size:clamp(26px,4.2vw,44px); line-height:1; letter-spacing:-.03em; margin-bottom:12px; }
