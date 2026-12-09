@@ -117,3 +117,7 @@ mark { background:#ffe9b3; color:#7a5200; padding:0 4px; font-size:14px; }
 .hero .stage b { font-size:clamp(15px,1.7vw,22px); letter-spacing:.06em; line-height:1.2; }
 .hero .stage span { font-size:12px; letter-spacing:.12em; font-weight:700; opacity:.85; }
 @media (max-width:760px) { .hero .bottom { align-items:stretch; } .hero .stage { text-align:left; } }
+
+/* Compétences : plus grandes */
+.hero .skills { font-size:clamp(15px,2.1vw,26px); gap:clamp(14px,2.4vh,24px); max-width:none; letter-spacing:.08em; font-weight:800; color:#fff; }
+@media (max-width:760px) { .hero .skills { font-size:15px; gap:14px; } }
