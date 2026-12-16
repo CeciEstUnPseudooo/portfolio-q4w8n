@@ -44,7 +44,7 @@ section > p { margin-bottom:12px; max-width:780px; }
 .hero .cta .btn { border-color:#f2f2f2; color:#f2f2f2; } .hero .cta .btn:hover { background:#f2f2f2; color:#111; }
 .hero .cta .btn.primary { background:#f2f2f2; color:#111; } .hero .cta .btn.primary:hover { background:transparent; color:#f2f2f2; }
 .portrait { width:96px; height:96px; object-fit:cover; filter:grayscale(1) contrast(1.05); margin-bottom:14px; }
-.live { margin:0 0 8px; padding-top:30px; } .live video { width:100%; display:block; background:#111; border:1px solid var(--ink); } .live figcaption { font-size:13px; max-width:780px; }
+.live { margin:0 0 8px; padding-top:30px; } .live video, .live img { width:100%; display:block; background:#111; border:1px solid var(--ink); } .live figcaption { font-size:13px; max-width:780px; }
 /* Projets : liste d'index */
 .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0; counter-reset:p; }
 .card { counter-increment:p; position:relative; display:flex; flex-direction:column; padding:18px 18px 22px 0; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; background:transparent; }

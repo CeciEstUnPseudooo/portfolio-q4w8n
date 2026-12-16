@@ -21,8 +21,8 @@
   <h1>NEMO : un essaim de 5 robots flottants</h1>
   <p class="lead">Nemo est un essaim de robots flottants capable de se déplacer en formation et surveiller/explorer des environnements marins.</p>
   <figure class="live">
-    <video autoplay muted loop playsinline preload="auto" poster="assets/nemo_essai_poster.jpg"><source src="assets/nemo_essai_flock.mp4" type="video/mp4"></video>
-    <figcaption><b>Essai en bassin, 23/11/2026.</b> Franchissement d'un obstacle en mode Flock. Chaque robot détecte ses voisins et les parois avec un lidar (simulé à partir de la caméra) et se dirige en groupe vers l'autre côté du bassin. À gauche, la caméra ; à droite, ce que voient les robots. Vitesse ×2.</figcaption>
+    <img src="assets/formation_compilation.gif" alt="Les cinq robots NEMO changent de formation dans le bassin, vus de dessus">
+    <figcaption><b>Essais de formation en bassin.</b> Les cinq robots prennent différentes formes et se déplacent en les tenant.</figcaption>
   </figure>
 
   <div class="gmr"><div><b>Objectif</b><p>Concevoir un essaim de robots flottants pour tenir une formation, couvrir des zones et explorer. Faire un robot facilement reproductible et orchestrable comme un groupe.</p></div><div><b>Moyens</b><p>Conception mécanique des robots. Asservissement par PID. Télémétrie à 100 Hz. Vision par IA (machine learning, YOLO). Création d'un simulateur.</p></div><div><b>Résultats</b><p>5 robots omnidirectionnels. Détecteur visuel avec localisation des robots. Réalisation de formes et exploration avec un algorithme de boids.</p></div></div>
@@ -52,9 +52,9 @@
   <h2>L'essaim : mode Flock</h2>
   <p>En mode Flock, chaque robot n'utilise que les distances à ses voisins et aux parois, et son cap, jamais sa position absolue. Il additionne des forces (ressorts vers les voisins, répulsion des obstacles, direction du groupe) et en déduit sa direction et sa poussée.</p>
   <figure class="wide"><a href="assets/nemo_swarm_force_sum.png"><img src="assets/nemo_swarm_force_sum.png" alt="Forces appliquées à un robot en mode Flock et leur somme"></a><figcaption>(a) Forces sur un robot : ressorts vers les voisins A et B, répulsion de la paroi, direction du groupe. (b) Leur somme donne la direction et la poussée envoyées au robot.</figcaption></figure>
-  <figure class="wide">
-    <a href="assets/nemo_trajectoires.png"><img src="assets/nemo_trajectoires.png" alt="Trajectoires des trois robots pendant l'essai et distances entre robots au cours du temps"></a>
-    <figcaption>Mesures de l'essai du 23 novembre 2026, trois robots en mode Flock (positions données par la caméra). Les trois robots traversent la porte et se regroupent de l'autre côté. Pendant la traversée ils s'écartent jusqu'à environ 290 px, bien au-delà des 65 px demandés, puis reviennent à 60–75 px à l'arrivée : en mode Flock, la forme n'est pas tenue pendant le passage.</figcaption>
+  <figure class="live">
+    <video autoplay muted loop playsinline preload="auto" poster="assets/nemo_essai_poster.jpg"><source src="assets/nemo_essai_flock.mp4" type="video/mp4"></video>
+    <figcaption><b>Essai en bassin, 23/11/2026.</b> Franchissement d'un obstacle en mode Flock. Chaque robot détecte ses voisins et les parois avec un lidar (simulé à partir de la caméra) et se dirige en groupe vers l'autre côté du bassin. À gauche, la caméra ; à droite, ce que voient les robots. Vitesse ×2.</figcaption>
   </figure>
 
 
